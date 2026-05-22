@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>জয়া 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8526a;
+    --blush: #f9d0d8;
+    --deep: #1a0a0f;
+    --cream: #fdf6f0;
+    --gold: #d4a843;
+    --soft: #f5e6ea;
+    --text: #2d1020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    font-family: 'Hind Siliguri', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+    opacity: 0.6;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* INTRO SCREEN */
+  #intro {
+    position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(ellipse at 50% 40%, #3d0b1a 0%, #1a0a0f 70%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  #intro.hide { opacity: 0; pointer-events: none; transform: scale(1.05); }
+
+  .intro-heart {
+    font-size: 5rem;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 30px #e8526a88);
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    56% { transform: scale(1); }
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 40px #e8526a;
+    margin-bottom: 0.5rem;
+  }
+  .intro-sub {
+    color: #f9d0d8;
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.85;
+  }
+  .intro-btn {
+    background: linear-gradient(135deg, #e8526a, #c43a52);
+    color: #fff;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-family: 'Hind Siliguri', sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 30px #e8526a55;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .intro-btn:hover { transform: scale(1.05); box-shadow: 0 12px 40px #e8526a88; }
+
+  /* MAIN APP */
+  #app {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    position: relative; z-index: 1;
+  }
+
+  .app-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #fff;
+    text-shadow: 0 0 30px #e8526a88;
+  }
+  .app-header p { color: #f9d0d8; font-size: 1rem; margin-top: 0.4rem; opacity: 0.8; }
+
+  /* Progress bar */
+  .progress-wrap {
+    width: min(600px, 92vw);
+    background: #2d1020;
+    border-radius: 50px;
+    height: 8px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    border: 1px solid #e8526a33;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #e8526a, #d4a843);
+    border-radius: 50px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-text {
+    color: #f9d0d8;
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+    opacity: 0.7;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  /* Question Card */
+  .card {
+    width: min(620px, 94vw);
+    background: linear-gradient(160deg, #2d1020 0%, #1f0a15 100%);
+    border: 1px solid #e8526a33;
+    border-radius: 24px;
+    padding: 2.5rem 2rem 2rem;
+    box-shadow: 0 20px 60px #00000077, 0 0 0 1px #e8526a11 inset;
+    animation: cardIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #e8526a22 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .q-num {
+    font-size: 0.75rem;
+    color: #e8526a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+  .q-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .q-text {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: #fff;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 0.75rem; }
+  .opt-btn {
+    background: #3d1025;
+    border: 1.5px solid #e8526a33;
+    border-radius: 14px;
+    padding: 1rem 1.3rem;
+    color: #f9d0d8;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .opt-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #e8526a22, transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .opt-btn:hover { border-color: #e8526a88; transform: translateX(4px); }
+  .opt-btn:hover::before { opacity: 1; }
+  .opt-btn.correct {
+    background: #1a3d1a;
+    border-color: #4caf50;
+    color: #a5d6a7;
+    transform: scale(1.02);
+  }
+  .opt-btn.wrong {
+    background: #3d1a1a;
+    border-color: #e8526a;
+    color: #f48fb1;
+    animation: shake 0.4s ease;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .opt-btn:disabled { cursor: default; }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    display: none;
+    animation: fadeUp 0.4s ease both;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok {
+    background: #1a2d1a;
+    border: 1px solid #4caf5055;
+    color: #a5d6a7;
+  }
+  .feedback.fail {
+    background: #2d1a1a;
+    border: 1px solid #e8526a55;
+    color: #f48fb1;
+  }
+
+  .next-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    background: linear-gradient(135deg, #e8526a, #c43a52);
+    border: none;
+    border-radius: 14px;
+    padding: 1rem;
+    color: #fff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    display: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px #e8526a44;
+  }
+  .next-btn.show { display: block; animation: fadeUp 0.4s ease both; }
+  .next-btn:hover { transform: scale(1.02); box-shadow: 0 10px 30px #e8526a66; }
+
+  /* Score Screen */
+  #score-screen {
+    width: min(620px, 94vw);
+    text-align: center;
+    display: none;
+  }
+  #score-screen.show { display: block; animation: cardIn 0.6s cubic-bezier(.34,1.56,.64,1) both; }
+
+  .score-icon { font-size: 5rem; margin-bottom: 1rem; animation: heartbeat 1.4s infinite; }
+  .score-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px #e8526a88;
+  }
+  .score-sub { color: #f9d0d8; font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
+  .score-number {
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e8526a, #d4a843);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3rem;
+  }
+  .score-label { color: #f9d0d8aa; font-size: 0.9rem; margin-bottom: 2rem; }
+
+  /* LETTER */
+  #letter-screen {
+    width: min(640px, 94vw);
+    display: none;
+  }
+  #letter-screen.show { display: block; animation: cardIn 0.6s ease both; }
+
+  .letter-card {
+    background: linear-gradient(160deg, #fdf6f0 0%, #fce4ec 100%);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    position: relative;
+    box-shadow: 0 30px 80px #00000099;
+  }
+  .letter-card::before {
+    content: '💌';
+    position: absolute;
+    top: -1.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 12px #e8526a88);
+  }
+  .letter-date {
+    text-align: right;
+    color: #9e4060;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #c43a52;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+  .letter-body {
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 2;
+    white-space: pre-line;
+  }
+  .letter-body p { margin-bottom: 1rem; }
+  .letter-sign {
+    margin-top: 2rem;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #c43a52;
+    font-size: 1.3rem;
+  }
+  .letter-deco {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    opacity: 0.5;
+    letter-spacing: 6px;
+  }
+
+  .restart-btn {
+    margin-top: 2rem;
+    width: 100%;
+    background: linear-gradient(135deg, #e8526a, #c43a52);
+    border: none; border-radius: 14px;
+    padding: 1rem;
+    color: #fff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px #e8526a44;
+    transition: transform 0.2s;
+  }
+  .restart-btn:hover { transform: scale(1.02); }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 200;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* wrong answer hint bar */
+  .hint-bar {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.7rem 1rem;
+    background: #2d0f0f;
+    border: 1px solid #e8526a44;
+    border-radius: 10px;
+    color: #f48fb1;
+    font-size: 0.88rem;
+  }
+  .hint-bar.show { display: block; animation: fadeUp 0.3s ease; }
+</style>
+</head>
+<body>
+
+<!-- Petals -->
+<script>
+const petalEmojis = ['🌸','🌹','💮','🌺','✿','❀','🌷'];
+for(let i=0;i<18;i++){
+  const p = document.createElement('div');
+  p.className='petal';
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.left = Math.random()*100+'vw';
+  p.style.top = '-50px';
+  p.style.animationDuration = (6+Math.random()*10)+'s';
+  p.style.animationDelay = (Math.random()*12)+'s';
+  p.style.fontSize = (0.8+Math.random()*1.2)+'rem';
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-heart">💝</div>
+  <h1 class="intro-title">জয়া</h1>
+  <p class="intro-sub">তোমার জন্য একটা ছোট্ট চ্যালেঞ্জ আছে, পাখি 🌸<br>৫০টা প্রশ্ন — সঠিক উত্তর দিলেই পরেরটায় যাবে!</p>
+  <button class="intro-btn" onclick="startGame()">শুরু করো 💌</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+  <div class="app-header">
+    <h1>💕 জয়া কুইজ</h1>
+    <p>কতটা চেনো আমাকে? 😏</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+  <div class="progress-text" id="progressText">প্রশ্ন ১ / ৫০</div>
+
+  <!-- Q Card -->
+  <div class="card" id="qCard">
+    <div class="q-num" id="qNum">প্রশ্ন ০১</div>
+    <span class="q-emoji" id="qEmoji">💭</span>
+    <div class="q-text" id="qText">লোড হচ্ছে...</div>
+    <div class="options" id="options"></div>
+    <div class="hint-bar" id="hintBar">❌ ভুল! একটু ভাবো আবার...</div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQ()">পরের প্রশ্ন →</button>
+  </div>
+
+  <!-- Score Screen -->
+  <div id="score-screen">
+    <div class="card">
+      <div class="score-icon">🏆</div>
+      <div class="score-title">অসাধারণ, জয়া!</div>
+      <div class="score-number" id="scoreNum">50/50</div>
+      <div class="score-label">তুমি সব প্রশ্নের উত্তর দিয়েছো 💕</div>
+      <div class="score-sub">এখন একটা চিঠি আছে তোমার জন্য...<br>খুলতে সাহস আছে তো? 🥺</div>
+      <button class="next-btn show" onclick="showLetter()">চিঠিটা পড়ো 💌</button>
+    </div>
+  </div>
+
+  <!-- Letter Screen -->
+  <div id="letter-screen">
+    <div class="letter-card">
+      <div class="letter-date">২২ মে, ২০২৬</div>
+      <div class="letter-greeting">প্রিয় জয়া,</div>
+      <div class="letter-body">
+<p>তুমি যখন এই চিঠিটা পড়ছো, তখন হয়তো মুখে একটু হাসি আছে, বা হয়তো চোখে একটু জল। আমি জানি না। কিন্তু আমি জানি, এই মুহূর্তে আমার মনে তুমি আছো।</p>
+
+<p>তোমার সাথে থাকার প্রতিটা মুহূর্ত আমার কাছে একটা গল্পের মতো — কিছু মজার, কিছু ঝগড়ার, আর কিছু এমন নরম যে মনে রাখলে বুকটা ভারী হয়ে যায়।</p>
+
+<p>তুমি হাসলে আমার সারাটা দিন ভালো হয়ে যায়। তুমি চুপ করে থাকলে আমি ভাবি — "এখন কী মনে হচ্ছে ওর?" তুমি রাগ করলে আমি ভয় পাই না, শুধু ভাবি — "তাড়াতাড়ি ঠিক করতে হবে।"</p>
+
+<p>ভালোবাসা মানে কেউ কেউ বলে বড় বড় কিছু। আমার কাছে ভালোবাসা মানে — তোমার পাশে বসে থাকা, তোমার বকবক শোনা, তোমার জন্য একটু বোকা হওয়া।</p>
+
+<p>কিন্তু জীবনে কখনো কখনো সময় আসে যখন দূরত্ব তৈরি হয়। কথা কমে যায়। ব্যস্ততা এসে মাঝখানে দাঁড়িয়ে যায়। সেই মুহূর্তগুলোতে জানিও — আমার মনে তুমি সবসময় থাকো।</p>
+
+<p>যে কথাগুলো বলা হয় না, যে অনুভূতিগুলো লুকিয়ে থাকে — সেগুলো মরে যায় না। বুকের ভেতরে জমে থাকে, নরম হয়ে।</p>
+
+<p>আমি তোমাকে বলতে চাই — তুমি আমার কাছে অনেক দামি। একটা দিনও না। প্রতিটা দিন। প্রতিটা মুহূর্তে।</p>
+      </div>
+      <div class="letter-deco">🌸 ♡ 🌸</div>
+      <div class="letter-sign">— তোমার আপনজন 💕</div>
+    </div>
+    <button class="restart-btn" onclick="restart()">🔁 আবার খেলবো?</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { emoji:"😂", q:"আমি সকালে উঠে প্রথম কী করি?", opts:["ব্রাশ করি","ফোন দেখি","তোমাকে মিস করি","আবার ঘুমাই"], ans:2, msg:"সত্যিই! প্রথমেই তুমি মাথায় আসো 😊" },
+  { emoji:"🍕", q:"আমার সবচেয়ে প্রিয় খাবার কোনটা?", opts:["ভাত-মাছ","বিরিয়ানি","পিৎজা","ঝালমুড়ি"], ans:1, msg:"বিরিয়ানি ছাড়া জীবন অসম্ভব 😅" },
+  { emoji:"😤", q:"আমি সবচেয়ে বেশি রাগ করি কখন?", opts:["ক্ষুধা লাগলে","ঘুম না হলে","তুমি reply না করলে","ট্রাফিক জ্যামে"], ans:2, msg:"তুমি reply না করলে পেট গরম হয়ে যায় 😠" },
+  { emoji:"💤", q:"রাতে ঘুমাতে যাওয়ার আগে আমি কী করি?", opts:["দোয়া পড়ি","তোমার কথা ভাবি","ইউটিউব দেখি","বই পড়ি"], ans:1, msg:"তুমিই শেষ চিন্তা 🥺" },
+  { emoji:"🎵", q:"আমি গান শুনি কখন?", opts:["বাথরুমে","রাস্তায় হাঁটলে","মন খারাপে","সব সময়"], ans:3, msg:"গান = সব সময়ের সঙ্গী 🎶" },
+  { emoji:"😏", q:"আমার সবচেয়ে বাজে অভ্যাস কোনটা?", opts:["দেরিতে আসা","কথার মাঝখানে কথা বলা","অনেক কথা বলা","সব কিছু ভুলে যাওয়া"], ans:1, msg:"আমি চেষ্টা করে যাচ্ছি তোমার জন্য ভালো করতে সবসময়" },
+  { emoji:"🌙", q:"আমি রাত জাগি কখন?", opts:["পরীক্ষার আগে","তোমার সাথে কথা বলতে","খেলা দেখতে","সিরিজ দেখতে"], ans:1, msg:"তোমার সাথে কথা বলতে পারলে রাত জাগতে ভালোই লাগে 😌" },
+  { emoji:"🐶", q:"আমি কুকুর নাকি বিড়াল বেশি পছন্দ করি?", opts:["বিড়াল","কুকুর","দুটোই","কোনোটাই না"], ans:0, msg:"বিড়াল কারণ তারা কিউট🐕 — ঠিক আমার মতো 😄" },
+  { emoji:"😂", q:"আমি হাসতে হাসতে কী করি?", opts:["চোখ বন্ধ করি","পেট ধরি","মাটিতে গড়াই","নিঃশব্দে হাসি"], ans:1, msg:"পেট ব্যথা না হলে ভালো হাসিই হয় না! 🤣" },
+  { emoji:"💪", q:"আমার সুপারপাওয়ার কী হওয়া উচিত?", opts:["উড়তে পারা","টাইম ট্রাভেল","মনের কথা পড়া","অদৃশ্য হওয়া"], ans:2, msg:"তোমার মনের কথা পড়তে পারলে ঝগড়া অনেক কমে যেত 😂" },
+  { emoji:"🌈", q:"আমার প্রিয় রঙ কোনটা?", opts:["নীল","কালো","সাদা","লাল"], ans:1, msg:"কালো — কারণ সব রঙ ধারণ করতে পারে 🖤" },
+  { emoji:"🎮", q:"আমি কোন গেম খেলি?", opts:["PUBG","FIFA","Candy Crush","কোনো গেম না"], ans:0, msg:"PUBG-তে chicken dinner মানে আমি 😎" },
+  { emoji:"☕", q:"চা না কফি?", opts:["চা","কফি","দুটোই","কোনোটাই না"], ans:0, msg:"চা ছাড়া সকাল শুরুই হয় না ☕" },
+  { emoji:"🌊", q:"সমুদ্র না পাহাড়?", opts:["সমুদ্র","পাহাড়","দুটোই","বাড়িতেই ভালো"], ans:0, msg:"সমুদ্রের ঢেউয়ের মতো মনটা শান্ত হয় 🌊" },
+  { emoji:"😴", q:"আমি সপ্তাহান্তে কতক্ষণ ঘুমাই?", opts:["৬ ঘণ্টা","৮ ঘণ্টা","৫ ঘণ্টা","৩ ঘণ্টা"], ans:2, msg:"ঘুম পরে আগে কথা বলে মনকে শান্ত করি 😴" },
+  { emoji:"🎂", q:"আমার জন্মদিনে তুমি কী গিফট দিলে আমি সবচেয়ে খুশি হবো?", opts:["দামি ঘড়ি","হাতে লেখা চিঠি","কেক","সারপ্রাইজ ডেট"], ans:1, msg:"একটা চিঠি — মন থেকে লেখা — কোনো দামি গিফটের চেয়ে বেশি মূল্যবান 🥺" },
+  { emoji:"🌸", q:"আমার কাছে ভালোবাসার মানে কী?", opts:["একসাথে থাকা","কথা কম, বোঝাপড়া বেশি","ভ্রমণ","উপহার দেওয়া"], ans:1, msg:"কথা কম বললেও যে বোঝে — সেটাই আসল ভালোবাসা 💕" },
+  { emoji:"😡", q:"আমি রাগ হলে কী করি?", opts:["চিৎকার করি","চুপ হয়ে যাই","কাঁদি","হাসতে থাকি"], ans:1, msg:"আমি চুপ হয়ে যাই — কিন্তু ভেতরে ভেতরে আগ্নেয়গিরি 🌋" },
+  { emoji:"🌙", q:"রাতের কোন সময়টা আমার সবচেয়ে প্রিয়?", opts:["৮টা","১১টা","মধ্যরাত","ভোর ৪টা"], ans:2, msg:"মধ্যরাতে পৃথিবীটা একটু শান্ত হয়, মনও 🌙" },
+  { emoji:"😅", q:"আমি কোন বিষয়ে সবচেয়ে বেশি নার্ভাস হই?", opts:["পরীক্ষায়","নতুন মানুষের সাথে","বাকিদের সামনে","তোমার সামনে়"], ans:3, msg:"সবার সামনে কথা বলতে গেলে জান যায় 😅" },
+  { emoji:"🍿", q:"সিনেমা দেখতে আমি কী খাই?", opts:["চিপস","চকলেট","চানাচুর","কিছুই না"], ans:0, msg:"চিপস ছাড়া সিনেমা অর্ধেক 🍿" },
+  { emoji:"🤔", q:"আমার জীবনের সবচেয়ে বড় স্বপ্ন কী?", opts:["বিদেশ যাওয়া","ভালোভাবে বাঁচা","বড় চাকরি","সুখী পরিবার"], ans:3, msg:"সুখী পরিবার — বাকি সব এর পরে 💕" },
+  { emoji:"😂", q:"আমি রান্না করতে পারি?", opts:["হ্যাঁ, দারুণ পারি","একটু পারি","হিডেন আরটিস্ট","একদমই না"], ans:2, msg:"লুকিয়ে লুকিয়ে রাধা একটা আর্ট 🍳😂" },
+  { emoji:"🎭", q:"আমি কান্না লুকাতে কী করি?", opts:["হাসি","ব্যস্ত হয়ে যাই","ফোনে মুখ ডোবাই","মাথা নুয়ায় শুয়ে থাকি"], ans:3, msg:"মাথা নামিয়ে রাখলে কেউ দেখবে নাহ 😅" },
+  { emoji:"💌", q:"তোমাকে প্রথম দেখে আমার মনে কী হয়েছিল?", opts:["সুন্দর","বিপজ্জনক","মজার মানুষ","এই মানুষটাকে চিনতে চাই"], ans:3, msg:"মনে হয়েছিল — এই মানুষটাকে চিনতে চাই 💭" },
+  { emoji:"🌟", q:"তোমার কোন গুণটা আমার সবচেয়ে ভালো লাগে?", opts:["সৌন্দর্য","সরলতা","হাসি","সাহস"], ans:2, msg:"তোমার হাসি — পৃথিবীর সেরা ওষুধ 😊" },
+  { emoji:"🥺", q:"তুমি কাঁদলে আমার কেমন লাগে?", opts:["বিরক্ত লাগে","বুকে ব্যথা করে","কিছু লাগে না","হাসি পায়"], ans:1, msg:"তুমি কাঁদলে বুকের ভেতরে একটা কিছু ভেঙে যায় 🥺" },
+  { emoji:"🎪", q:"তোমার সাথে কোথায় যেতে সবচেয়ে ভালো লাগে?", opts:["সিনেমা হলে","ছাদে","রাস্তায় হাঁটতে","যেকোনো জায়গায় তুমি থাকলেই হয়"], ans:3, msg:"তুমি থাকলে যেকোনো জায়গাই সুন্দর হয়ে যায় 💫" },
+  { emoji:"😴", q:"ফোনে কথা বলতে বলতে কে আগে ঘুমিয়ে পড়ে?", opts:["আমার একাকিত্ব","তোমার একাকিত্ব","দুজনে একসাথে","কেউই না"], ans:0, msg:"আমি আগে ঘুমিয়ে পড়ি — sorry 😅😴" },
+  { emoji:"🌹", q:"তোমাকে কোন ফুলটা দিতে চাই?", opts:["গোলাপ","রজনীগন্ধা","সূর্যমুখী","বেলি"], ans:0, msg:"লাল গোলাপ — classic কিন্তু সত্যিকার অনুভূতির মতোই 🌹" },
+  { emoji:"😂", q:"আমি সবচেয়ে বেশি কী নিয়ে মিথ্যা বলি?", opts:["'আসছি' বলে দেরি করা","'ঠিক আছি' বলা","'চিল' বলা","'খেয়েছি' বলা"], ans:2, msg:"'চিল বলে বলেই উরে যাচ্ছি 😂" },
+  { emoji:"🤫", q:"আমার সিক্রেট ট্যালেন্ট কী?", opts:["গান গাওয়া","মানুষ পড়া","ড্রয়িং","রান্না"], ans:1, msg:"মানুষ পড়তে পারি — বিশেষত তোমাকে 👀" },
+  { emoji:"💬", q:"ঝগড়ার পরে আমি কত সময়ে sorry বলি?", opts:["চারদিন পর","কয়েক মিনিটে","সাথেসাথে","পরের দিন"], ans:2, msg:"প্রিয় এর উপর কেউ রাগ করে থাকতে পারে নাহ 😅" },
+  { emoji:"🌃", q:"রাতের আকাশে কী দেখতে বেশি ভালো লাগে?", opts:["তারা","চাঁদ","মেঘ","শহরের আলো"], ans:1, msg:"চাঁদ — কারণ তুমিও চাঁদের মতোই সুন্দর 🌙" },
+  { emoji:"🎯", q:"আমার জীবনের লক্ষ্য কী?", opts:["বড় হওয়া","সুখী হওয়া","বিখ্যাত হওয়া","প্রিয়জনদের সুখী রাখা"], ans:3, msg:"প্রিয়জনদের সুখী রাখা — এর মধ্যে তুমিও আছো 💕" },
+  { emoji:"😊", q:"তোমার কথা মনে হলে আমার মুখে কী আসে?", opts:["হাসি","দীর্ঘশ্বাস","চিন্তা","কান্না"], ans:0, msg:"একটা বোকা বোকা হাসি — নিজেও বুঝি না 😊" },
+  { emoji:"🍜", q:"রাত ১২টায় ক্ষুধা লাগলে কী খাই?", opts:["নুডলস","বিস্কুট","ভাত গরম করি","কষ্ট করে ঘুমাই"], ans:0, msg:"রাত ১২টায় নুডলস = জীবনের আনন্দ 🍜" },
+  { emoji:"🎁", q:"আমি উপহার পেলে প্রথম কী করি?", opts:["লাফ দিই","হাসি","কাঁদি","যত্ন করে রাখি"], ans:1, msg:"একটু অবাক হই, তারপর হাসি 😊" },
+  { emoji:"🤝", q:"বন্ধুত্ব মানে আমার কাছে কী?", opts:["মজা করা","সব শেয়ার করা","বিশ্বাস","নিঃশর্ত থাকা"], ans:2, msg:"বিশ্বাস — বন্ধুত্বের ভিত্তিই এটা 🤝" },
+  { emoji:"🚗", q:"রাস্তায় গান শুনতে শুনতে কী করি?", opts:["নাচি","গাই","শুধু শুনি","কান্না করি"], ans:1, msg:"মনে মনে rock star 🎤😂" },
+  { emoji:"🌺", q:"তোমাকে কখন সবচেয়ে বেশি miss করি?", opts:["সকালে","রাতে","একা থাকলে","সব সময়"], ans:3, msg:"সত্যি কথা বলতে — সব সময়ই miss করি 💭" },
+  { emoji:"😅", q:"কোন কাজটা করতে গিয়ে সবচেয়ে বেশি ব্যর্থ হই?", opts:["সময়মতো আসা","রাগ না করা","কম কথা বলা","সারপ্রাইজ দিতে"], ans:3, msg:"ভালো মতো সারপ্রাইজ একটাও দেয়া হলো নাহ 😅" },
+  { emoji:"💫", q:"আমার সবচেয়ে বড় দুর্বলতা কী?", opts:["ঘুম","খাবার","মানুষের ভালোবাসা","তুমি"], ans:3, msg:"তুমি — এটাই সবচেয়ে বড় সত্যি 💕" },
+  { emoji:"🎵", q:"কোন ধরনের গান শুনলে চোখে জল আসে?", opts:[" আমার লক্ষী জামাই গান তোমার মুখে ","দেশের গান","প্রেমের গান","মায়ের গান"], ans:0, msg:"তুমি যখন এই গান টা গাও অজান্তে হাসি কান্না দুইটাই আসে 🥺" },
+  { emoji:"🌻", q:"সকালে ঘুম থেকে উঠে প্রথম কার মুখ দেখতে চাই?", opts:["মায়ের","নিজের আয়নায়","তোমার","ফোনের স্ক্রিনে"], ans:2, msg:"তোমার — কারণ তুমি থাকলে সকালটা সুন্দর হয়ে যায় 🌞" },
+  { emoji:"😏", q:"তোমাকে impress করতে আমি কী করি?", opts:["বেশি কথা বলি","চুপ থাকি","মজার কথা বলি","সৎ থাকি"], ans:3, msg:"সততাই সেরা — fake করে কতদিন থাকা যায়? 😊" },
+  { emoji:"🥰", q:"তোমার সাথে প্রথম কথা বলার পরে কেমন লেগেছিল?", opts:["স্বাভাবিক","অদ্ভুত ভালো","নার্ভাস","কিছু না"], ans:1, msg:"অদ্ভুত ভালো — সেই অনুভূতি এখনো আছে 🥰" },
+  { emoji:"💝", q:"ভালোবাসা মানে কি আমার কাছে?", opts:["আবেগ","দায়িত্ব","বন্ধুত্ব","সব কিছু মিলিয়ে একটা মানুষ"], ans:3, msg:"সব কিছু মিলিয়ে একটা মানুষ — সেটা তুমি 💝" },
+  { emoji:"🌙", q:"আমার সবচেয়ে প্রিয় স্মৃতি কোনটা?", opts:["বাচ্চাবেলার কথা","বন্ধুদের সাথে মজা","তোমার সাথে কাটানো সময়","একা একটা বিশেষ মুহূর্ত"], ans:2, msg:"তোমার সাথে কাটানো ছোট ছোট মুহূর্তগুলো 🌙" },
+  { emoji:"💌", q:"এই কুইজটা কে বানিয়েছে?", opts:["কোনো ব্যবহারকারী","কোনো ওয়েবসাইট","তোমাকে ভালোবাসে এমন কেউ","রহস্যজনক কেউ"], ans:2, msg:"তোমাকে ভালোবাসে এমন কেউ — শুধু তোমার জন্য 💌" },
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function startGame() {
+  document.getElementById('intro').classList.add('hide');
+  setTimeout(() => {
+    document.getElementById('intro').style.display='none';
+    document.getElementById('app').style.display='flex';
+    loadQ();
+  }, 800);
+}
+
+function loadQ() {
+  answered = false;
+  const q = questions[current];
+  const total = questions.length;
+  document.getElementById('qNum').textContent = `প্রশ্ন ${tobn(current+1).padStart(2,'০')}`;
+  document.getElementById('qEmoji').textContent = q.emoji;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressBar').style.width = (current/total*100)+'%';
+  document.getElementById('progressText').textContent = `প্রশ্ন ${tobn(current+1)} / ${tobn(total)}`;
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('nextBtn').className = 'next-btn';
+  document.getElementById('hintBar').className = 'hint-bar';
+
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = o;
+    btn.onclick = () => choose(i);
+    opts.appendChild(btn);
+  });
+
+  // Re-animate card
+  const card = document.getElementById('qCard');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardIn 0.5s cubic-bezier(.34,1.56,.64,1) both';
+}
+
+function choose(i) {
+  if(answered) return;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.opt-btn');
+
+  if(i === q.ans) {
+    answered = true;
+    score++;
+    btns[i].classList.add('correct');
+    btns.forEach(b => b.disabled=true);
+    const fb = document.getElementById('feedback');
+    fb.textContent = '✅ সঠিক! ' + q.msg;
+    fb.className = 'feedback ok show';
+    document.getElementById('nextBtn').className = 'next-btn show';
+    if(current === questions.length-1) {
+      document.getElementById('nextBtn').textContent = 'ফলাফল দেখো 🎉';
+    }
+    spawnConfetti();
+  } else {
+    btns[i].classList.add('wrong');
+    const hint = document.getElementById('hintBar');
+    hint.className = 'hint-bar show';
+    hint.textContent = '❌ উম্ম... আবার চেষ্টা করো! পারবা ভায়া আমি জানি 🤔';
+    setTimeout(() => {
+      btns[i].classList.remove('wrong');
+      btns[i].disabled = true;
+      hint.className = 'hint-bar';
+    }, 900);
+  }
+}
+
+function nextQ() {
+  current++;
+  if(current >= questions.length) {
+    document.getElementById('qCard').style.display='none';
+    document.getElementById('progressText').style.display='none';
+    document.getElementById('progressWrap') && (document.getElementById('progressWrap').style.display='none');
+    const ss = document.getElementById('score-screen');
+    document.getElementById('scoreNum').textContent = `${tobn(score)}/${tobn(questions.length)}`;
+    ss.classList.add('show');
+    document.querySelector('.progress-wrap').style.display='none';
+    spawnConfetti(40);
+  } else {
+    loadQ();
+  }
+}
+
+function showLetter() {
+  document.getElementById('score-screen').style.display='none';
+  const ls = document.getElementById('letter-screen');
+  ls.classList.add('show');
+}
+
+function restart() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('letter-screen').classList.remove('show');
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('score-screen').style.display='';
+  document.getElementById('qCard').style.display='';
+  document.getElementById('progressText').style.display='';
+  document.querySelector('.progress-wrap').style.display='';
+  loadQ();
+}
+
+function spawnConfetti(n=15) {
+  const colors=['#e8526a','#f9d0d8','#d4a843','#fff','#f48fb1'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-20px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.width=(6+Math.random()*10)+'px';
+    c.style.height=(6+Math.random()*10)+'px';
+    c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    c.style.animationDuration=(1.5+Math.random()*2)+'s';
+    c.style.animationDelay=(Math.random()*0.5)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3500);
+  }
+}
+
+// Bengali number helper
+function tobn(n) {
+  return String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+}
+
+loadQ();
+</script>
+</body>
+</html>
